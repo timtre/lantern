@@ -6,6 +6,10 @@ export const env = createEnv({
   // Server-only. Reading these in browser code throws an error.
   server: {
     DATABASE_URL: z.url(),
+    NEXTAUTH_URL: z.url(),
+    NEXTAUTH_SECRET: z.string().min(32),
+    GITHUB_CLIENT_ID: z.string().min(1),
+    GITHUB_CLIENT_SECRET: z.string().min(1),
   },
   // Must start with NEXT_PUBLIC_. These are sent to the browser.
   client: {},

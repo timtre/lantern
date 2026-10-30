@@ -14,7 +14,7 @@ pnpm install
 pnpm dev
 ```
 
-The web app runs on http://localhost:3001.
+The web app runs on http://localhost:3000.
 
 ## Layout
 
