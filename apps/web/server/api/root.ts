@@ -1,0 +1,9 @@
+import { documentRouter } from "./routers/document";
+import { createTRPCRouter } from "./trpc";
+
+export const appRouter = createTRPCRouter({
+  document: documentRouter,
+});
+
+// The client imports only this type, never the server code.
+export type AppRouter = typeof appRouter;
