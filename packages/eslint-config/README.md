@@ -1,4 +1,4 @@
-# `@repo/eslint-config`
+# `@lantern/eslint-config`
 
 Collection of internal ESLint flat configurations.
 

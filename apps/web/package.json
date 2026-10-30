@@ -11,7 +11,7 @@
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@repo/ui": "workspace:*",
+    "@lantern/ui": "workspace:*",
     "geist": "1.7.2",
     "next": "16.3.8",
     "react": "19.3.0",
@@ -19,9 +19,9 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "16.3.6",
-    "@repo/eslint-config": "workspace:*",
-    "@repo/tailwind-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@lantern/eslint-config": "workspace:*",
+    "@lantern/tailwind-config": "workspace:*",
+    "@lantern/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "26.6.3",
     "@types/react": "19.3.0",

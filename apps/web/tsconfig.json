@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/typescript-config/nextjs.json",
+  "extends": "@lantern/typescript-config/nextjs.json",
   "compilerOptions": {
     "plugins": [
       {
