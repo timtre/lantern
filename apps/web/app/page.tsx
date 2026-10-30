@@ -1,18 +1,39 @@
-import { connection } from "next/server";
-import { prisma } from "@lantern/db";
+import { noop } from "@tanstack/react-query";
+import Link from "next/link";
+import { getServerAuthSession } from "@/server/auth";
+import { getQueryClient, HydrateClient, trpc } from "@/trpc/server";
+import { DocumentList } from "./_components/document-list";
 
 export default async function Page() {
-  // Render on each request, not at build time (the build has no database).
-  await connection();
-  const documentCount = await prisma.document.count();
+  const session = await getServerAuthSession();
+
+  // Start the query on the server. DocumentList gets the result with no extra fetch.
+  if (session) {
+    void getQueryClient()
+      .query(trpc.document.list.queryOptions())
+      .catch(noop);
+  }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-2 p-24">
-      <h1 className="text-4xl font-bold">Lantern</h1>
-      <p className="text-neutral-400">
-        {documentCount} {documentCount === 1 ? "document" : "documents"} in the
-        library
-      </p>
-    </main>
+    <HydrateClient>
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-24">
+        <h1 className="text-4xl font-bold">Lantern</h1>
+        {session ? (
+          <>
+            <p className="text-neutral-400">
+              Logged in as {session.user.name}.{" "}
+              <Link href="/api/auth/signout" className="underline">
+                Sign out
+              </Link>
+            </p>
+            <DocumentList />
+          </>
+        ) : (
+          <Link href="/api/auth/signin" className="underline">
+            Sign in with GitHub
+          </Link>
+        )}
+      </main>
+    </HydrateClient>
   );
 }
