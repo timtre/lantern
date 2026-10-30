@@ -4,4 +4,6 @@ packages:
 
 allowBuilds:
   "@parcel/watcher": true
+  "@prisma/engines": true
   "pnpm": true
+  "prisma": true

@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Document {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  title     String
+  sourceUri String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  sections  Section[]
+  chunks    Chunk[]
+
+  @@unique([sourceUri])
+}
+
+model Section {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  documentId String    @db.Uuid
+  document   Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  parentId   String?   @db.Uuid
+  parent     Section?  @relation("SectionTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children   Section[] @relation("SectionTree")
+  level      Int
+  title      String
+  path       String
+  ordinal    Int
+  startChunk Int
+  endChunk   Int
+  chunks     Chunk[]
+
+  @@unique([documentId, path])
+  @@unique([documentId, ordinal])
+  @@index([parentId])
+}
+
+model Chunk {
+  id         String                       @id @default(uuid(7)) @db.Uuid
+  documentId String                       @db.Uuid
+  document   Document                     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  sectionId  String?                      @db.Uuid
+  section    Section?                     @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  ordinal    Int
+  text       String
+  page       Int?
+  // HNSW index "Chunk_embedding_idx" lives in the init migration (Prisma can't model it).
+  // Always remove `DROP INDEX "Chunk_embedding_idx"` from new migrations.
+  embedding  Unsupported("vector(1536)")?
+
+  @@unique([documentId, ordinal])
+  @@index([sectionId])
+}

@@ -36,3 +36,6 @@ dist/
 
 # next.js generated types
 next-env.d.ts
+
+# prisma generated client
+packages/db/generated/
