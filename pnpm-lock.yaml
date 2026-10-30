@@ -181,6 +181,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@lantern/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@lantern/ui':
         specifier: workspace:*
         version: link:../../packages/ui
