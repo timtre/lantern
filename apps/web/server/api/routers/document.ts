@@ -1,5 +1,6 @@
 import * as z from "zod";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
+import { getTableOfContents } from "@lantern/retrieval";
 
 export const documentRouter = createTRPCRouter({
   list: protectedProcedure.query(({ ctx }) =>
@@ -13,4 +14,7 @@ export const documentRouter = createTRPCRouter({
     .query(({ ctx, input }) =>
       ctx.prisma.document.findUnique({ where: { id: input.id } }),
     ),
+  toc: protectedProcedure
+    .input(z.object({ id: z.uuid() }))
+    .query(({ input }) => getTableOfContents(input.id)),
 });
