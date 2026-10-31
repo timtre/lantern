@@ -9,7 +9,7 @@ export function makeQueryClient() {
     defaultOptions: {
       queries: {
         // Data counts as fresh for 30s. This stops a refetch right after SSR.
-        staleTime: 30 * 100,
+        staleTime: 30 * 1000,
       },
       dehydrate: {
         serializeData: superjson.serialize,
