@@ -3,7 +3,7 @@ import "./load-root-env";
 import "./env";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@lantern/db"],
+  transpilePackages: ["@lantern/db", "@lantern/retrieval"],
   typescript: {
     ignoreBuildErrors: true,
   },
