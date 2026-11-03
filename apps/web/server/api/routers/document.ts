@@ -1,6 +1,6 @@
 import * as z from "zod";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
-import { getTableOfContents } from "@lantern/retrieval";
+import { getTableOfContents, readContext } from "@lantern/retrieval";
 
 export const documentRouter = createTRPCRouter({
   list: protectedProcedure.query(({ ctx }) =>
@@ -17,4 +17,15 @@ export const documentRouter = createTRPCRouter({
   toc: protectedProcedure
     .input(z.object({ id: z.uuid() }))
     .query(({ input }) => getTableOfContents(input.id)),
+  context: protectedProcedure
+    .input(
+      z.union([
+        z.object({
+          chunkId: z.uuid(),
+          window: z.number().int().min(0).max(5).optional(),
+        }),
+        z.object({ sectionId: z.uuid() }),
+      ]),
+    )
+    .query(({ input }) => readContext(input)),
 });
