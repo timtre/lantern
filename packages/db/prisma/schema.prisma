@@ -50,7 +50,7 @@ model Chunk {
   page       Int?
   // HNSW index "Chunk_embedding_idx" lives in the init migration (Prisma can't model it).
   // `db:migrate:create` strips Prisma's DROP INDEX for it from new migrations.
-  embedding  Unsupported("vector(1536)")?
+  embedding  Unsupported("vector(1024)")?
 
   @@unique([documentId, ordinal])
   @@index([sectionId])
