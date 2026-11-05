@@ -9,9 +9,7 @@ export default async function Page() {
 
   // Start the query on the server. DocumentList gets the result with no extra fetch.
   if (session) {
-    void getQueryClient()
-      .query(trpc.document.list.queryOptions())
-      .catch(noop);
+    void getQueryClient().query(trpc.document.list.queryOptions()).catch(noop);
   }
 
   return (
