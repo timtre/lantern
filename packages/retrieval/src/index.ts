@@ -7,3 +7,4 @@ export {
 } from "./context";
 export { getTableOfContents, type TableOfContents, type TocEntry } from "./toc";
 export { embedQuery, embedTexts } from "./embed";
+export { searchChunks, type SearchHit } from "./search";

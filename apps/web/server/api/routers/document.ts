@@ -1,6 +1,10 @@
 import * as z from "zod";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
-import { getTableOfContents, readContext } from "@lantern/retrieval";
+import {
+  getTableOfContents,
+  readContext,
+  searchChunks,
+} from "@lantern/retrieval";
 
 export const documentRouter = createTRPCRouter({
   list: protectedProcedure.query(({ ctx }) =>
@@ -28,4 +32,12 @@ export const documentRouter = createTRPCRouter({
       ]),
     )
     .query(({ input }) => readContext(input)),
+  search: protectedProcedure
+    .input(
+      z.object({
+        query: z.string().trim().min(1).max(500),
+        limit: z.number().int().min(1).max(20).optional(),
+      }),
+    )
+    .query(({ input }) => searchChunks(input.query, input.limit)),
 });
