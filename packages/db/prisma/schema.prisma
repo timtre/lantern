@@ -48,7 +48,8 @@ model Chunk {
   ordinal    Int
   text       String
   page       Int?
-  // HNSW index "Chunk_embedding_idx" lives in the init migration (Prisma can't model it).
+  // HNSW index "Chunk_embedding_idx" lives in hand-written migration SQL (Prisma can't model it).
+  // Prisma also can't see size changes inside Unsupported(): write those migrations by hand.
   // `db:migrate:create` strips Prisma's DROP INDEX for it from new migrations.
   embedding  Unsupported("vector(1024)")?
 
