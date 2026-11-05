@@ -10,7 +10,9 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@lantern/db": "workspace:*"
+    "@lantern/db": "workspace:*",
+    "ai": "7.0.161",
+    "ollama-ai-provider-v2": "4.1.0"
   },
   "devDependencies": {
     "@lantern/typescript-config": "workspace:*",

@@ -8,3 +8,6 @@ allowBuilds:
   "esbuild": true
   "pnpm": true
   "prisma": true
+
+# Don't install versions younger than 1 day (in minutes). Setting it turns on strict mode.
+minimumReleaseAge: 1440
