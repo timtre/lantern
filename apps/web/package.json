@@ -11,6 +11,7 @@
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@ai-sdk/openai": "4.0.107",
     "@lantern/db": "workspace:*",
     "@lantern/retrieval": "workspace:*",
     "@lantern/ui": "workspace:*",
@@ -20,6 +21,7 @@
     "@trpc/client": "11.22.1",
     "@trpc/server": "11.22.1",
     "@trpc/tanstack-react-query": "11.22.1",
+    "ai": "7.0.161",
     "client-only": "0.0.1",
     "geist": "1.7.2",
     "next": "16.3.8",
