@@ -57,16 +57,49 @@ model Chunk {
   @@index([sectionId])
 }
 
+model Conversation {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+
+  // For "my chats, newest first".
+  @@index([userId, updatedAt])
+}
+
+enum MessageRole {
+  system
+  user
+  assistant
+}
+
+model Message {
+  // The AI SDK makes these IDs (not UUIDs), so kept its ID as-is.
+  id             String       @id
+  conversationId String       @db.Uuid
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           MessageRole
+  // The UIMessage parts: text, tool calls with inputs and outputs, and so on.
+  parts          Json
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
 // NextAuth v4 models (@next-auth/prisma-adapter)
 
 model User {
-  id            String    @id @default(uuid(7)) @db.Uuid
+  id            String         @id @default(uuid(7)) @db.Uuid
   name          String?
-  email         String?   @unique
+  email         String?        @unique
   emailVerified DateTime?
   image         String?
   accounts      Account[]
   sessions      Session[]
+  conversations Conversation[]
 }
 
 model Account {
