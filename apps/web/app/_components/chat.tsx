@@ -11,6 +11,7 @@ import {
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTRPC } from "@/trpc/client";
+import { Streamdown } from "streamdown";
 
 export function Chat({
   id,
@@ -55,7 +56,10 @@ export function Chat({
         >
           {message.parts.map((part, i) => {
             if (isTextUIPart(part)) {
-              return (
+              // Only the model writes Markdown. Show user text as typed.
+              return message.role === "assistant" ? (
+                <Streamdown key={i}>{part.text}</Streamdown>
+              ) : (
                 <p key={i} className="whitespace-pre-wrap">
                   {part.text}
                 </p>
