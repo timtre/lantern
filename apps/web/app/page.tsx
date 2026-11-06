@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getServerAuthSession } from "@/server/auth";
 import { getQueryClient, HydrateClient, trpc } from "@/trpc/server";
 import { DocumentList } from "./_components/document-list";
-import { Chat } from "./_components/chat";
 
 export default async function Page() {
   const session = await getServerAuthSession();
@@ -26,7 +25,9 @@ export default async function Page() {
               </Link>
             </p>
             <DocumentList />
-            <Chat id={crypto.randomUUID()} />
+            <Link href="/chat" prefetch={false} className="underline">
+              Open chat
+            </Link>
           </>
         ) : (
           <Link href="/api/auth/signin" className="underline">

@@ -9,6 +9,8 @@ import {
   type UIMessage,
 } from "ai";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useTRPC } from "@/trpc/client";
 
 export function Chat({
   id,
@@ -17,6 +19,8 @@ export function Chat({
   id: string;
   initialMessages?: UIMessage[];
 }) {
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
   const { messages, sendMessage, status, stop, error } = useChat({
     id,
     messages: initialMessages,
@@ -27,6 +31,12 @@ export function Chat({
         body: { id, message: messages.at(-1) },
       }),
     }),
+    // A new chat or a new reply changes the sidebar order, so refetch it.
+    onFinish: () => {
+      void queryClient.invalidateQueries({
+        queryKey: trpc.conversation.list.queryKey(),
+      });
+    },
   });
 
   const [input, setInput] = useState("");

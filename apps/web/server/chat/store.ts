@@ -28,6 +28,28 @@ export async function loadOrCreateConversation(
   }));
 }
 
+// For the chat page: [] for a new chat, null if it belongs to another user.
+export async function loadConversation(
+  id: string,
+  userId: string,
+): Promise<UIMessage[] | null> {
+  const conversation = await prisma.conversation.findUnique({
+    where: { id },
+    include: { messages: { orderBy: { createdAt: "asc" } } },
+  });
+  if (!conversation) {
+    return [];
+  }
+  if (conversation.userId !== userId) {
+    return null;
+  }
+  return conversation.messages.map((message) => ({
+    id: message.id,
+    role: message.role,
+    parts: message.parts as unknown as UIMessage["parts"],
+  }));
+}
+
 // create, not upsert: a client-ckosen ID must never overwrite an existing message.
 export async function saveMessage(conversationId: string, message: UIMessage) {
   await prisma.$transaction([
