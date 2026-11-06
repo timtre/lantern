@@ -6,13 +6,29 @@ import {
   getToolName,
   isTextUIPart,
   isToolUIPart,
+  type UIMessage,
 } from "ai";
 import { useState } from "react";
 
-export function Chat() {
+export function Chat({
+  id,
+  initialMessages = [],
+}: {
+  id: string;
+  initialMessages?: UIMessage[];
+}) {
   const { messages, sendMessage, status, stop, error } = useChat({
-    transport: new DefaultChatTransport({ api: "/api/chat" }),
+    id,
+    messages: initialMessages,
+    transport: new DefaultChatTransport({
+      api: "/api/chat",
+      // Send only the new message. The server loads the history from the database.
+      prepareSendMessagesRequest: ({ id, messages }) => ({
+        body: { id, message: messages.at(-1) },
+      }),
+    }),
   });
+
   const [input, setInput] = useState("");
   const busy = status === "submitted" || status === "streaming";
 

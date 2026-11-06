@@ -26,7 +26,7 @@ export default async function Page() {
               </Link>
             </p>
             <DocumentList />
-            <Chat />
+            <Chat id={crypto.randomUUID()} />
           </>
         ) : (
           <Link href="/api/auth/signin" className="underline">
