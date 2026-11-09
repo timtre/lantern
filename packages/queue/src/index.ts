@@ -19,5 +19,15 @@ export function createRedisConnection(): Redis {
 }
 
 export function createIngestQueue(connection: Redis): Queue<IngestJob> {
-  return new Queue<IngestJob>(INGEST_QUEUE, { connection });
+  return new Queue<IngestJob>(INGEST_QUEUE, {
+    connection,
+    defaultJobOptions: {
+      // Try 3 times. Wait 5 s, then 10 s between tries.
+      attempts: 3,
+      backoff: { type: "exponential", delay: 5_000 },
+      // Keep only the newest jobs in Redis. Redis holds everything in memory.
+      removeOnComplete: { count: 1000 },
+      removeOnFail: { count: 5000 },
+    },
+  });
 }

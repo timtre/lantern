@@ -4,17 +4,15 @@ import {
   INGEST_QUEUE,
   type IngestJob,
 } from "@lantern/queue";
+import { prisma } from "@lantern/db";
+import { processIngestJob } from "./ingest-job";
 
 const connection = createRedisConnection();
 
-// For now the job only logs. Step 7.4 puts the real ingest work here.
-const worker = new Worker<IngestJob>(
-  INGEST_QUEUE,
-  async (job) => {
-    console.log(`Job ${job.id}: ingest document ${job.data.documentId}`);
-  },
-  { connection, concurrency: 2 },
-);
+const worker = new Worker<IngestJob>(INGEST_QUEUE, processIngestJob, {
+  connection,
+  concurrency: 2,
+});
 
 worker.on("completed", (job) => console.log(`Job ${job.id} completed`));
 worker.on("failed", (job, error) =>
@@ -28,6 +26,7 @@ async function shutdown() {
   console.log("Shutting down…");
   await worker.close();
   await connection.quit();
+  await prisma.$disconnect();
   process.exit(0);
 }
 process.on("SIGINT", () => void shutdown());
