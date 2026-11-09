@@ -7,7 +7,11 @@ async function main() {
   await prisma.document.deleteMany({ where: { sourceUri: SOURCE_URI } });
 
   const doc = await prisma.document.create({
-    data: { title: "Lantern Handbook", sourceUri: SOURCE_URI },
+    data: {
+      title: "Lantern Handbook",
+      sourceUri: SOURCE_URI,
+      status: "ready",
+    },
   });
 
   const intro = await prisma.section.create({

@@ -7,14 +7,27 @@ datasource db {
   provider = "postgresql"
 }
 
+// Where a document is in the ingest pipeline.
+enum DocumentStatus {
+  pending
+  processing
+  ready
+  failed
+}
+
 model Document {
-  id        String    @id @default(uuid(7)) @db.Uuid
-  title     String
-  sourceUri String
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  sections  Section[]
-  chunks    Chunk[]
+  id         String         @id @default(uuid(7)) @db.Uuid
+  title      String
+  sourceUri  String
+  status     DocumentStatus @default(pending)
+  // S3 key of the raw upload. Null for seeded documents.
+  storageKey String?
+  // Why ingest failed. Shown in the UI.
+  error      String?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  sections   Section[]
+  chunks     Chunk[]
 
   @@unique([sourceUri])
 }
