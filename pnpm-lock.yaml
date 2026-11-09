@@ -285,6 +285,34 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  apps/worker:
+    dependencies:
+      '@lantern/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@lantern/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
+      '@lantern/retrieval':
+        specifier: workspace:*
+        version: link:../../packages/retrieval
+      bullmq:
+        specifier: 6.7.0
+        version: 6.7.0(ioredis@6.0.0(supports-color@7.2.0))(pg@8.23.1)
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+    devDependencies:
+      '@lantern/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@types/node':
+        specifier: 26.6.3
+        version: 26.6.3
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
   packages/db:
     dependencies:
       '@prisma/adapter-pg':
