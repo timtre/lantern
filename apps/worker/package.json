@@ -12,6 +12,7 @@
     "@lantern/db": "workspace:*",
     "@lantern/queue": "workspace:*",
     "@lantern/retrieval": "workspace:*",
+    "@lantern/storage": "workspace:*",
     "bullmq": "6.7.0",
     "tsx": "4.23.15"
   },

@@ -29,6 +29,27 @@ services:
       timeout: 5s
       retries: 10
 
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    restart: unless-stopped
+    # A folder in /data is a bucket. So this creates the "lantern" bucket.
+    entrypoint: sh
+    command: -c "mkdir -p /data/lantern && minio server --address :9000 --console-address :9001 /data"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: miniosecret
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   postgres-data:
   redis-data:
+  minio-data:
