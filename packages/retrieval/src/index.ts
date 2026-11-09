@@ -8,3 +8,5 @@ export {
 export { getTableOfContents, type TableOfContents, type TocEntry } from "./toc";
 export { embedQuery, embedTexts } from "./embed";
 export { searchChunks, type SearchHit } from "./search";
+export { parseMarkdown } from "./parse";
+export type { ParsedChunk, ParsedDocument, ParsedSection } from "./parse";
