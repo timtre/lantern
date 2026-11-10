@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getServerAuthSession } from "@/server/auth";
 import { getQueryClient, HydrateClient, trpc } from "@/trpc/server";
 import { DocumentList } from "./_components/document-list";
+import { UploadForm } from "./_components/upload-form";
+import { Suspense } from "react";
 
 export default async function Page() {
   const session = await getServerAuthSession();
@@ -24,7 +26,11 @@ export default async function Page() {
                 Sign out
               </Link>
             </p>
-            <DocumentList />
+
+            <UploadForm />
+            <Suspense fallback={<p className="text-neutral-400">Loading…</p>}>
+              <DocumentList />
+            </Suspense>
             <Link href="/chat" prefetch={false} className="underline">
               Open chat
             </Link>
