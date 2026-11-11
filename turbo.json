@@ -26,6 +26,10 @@
     "test": {
       "dependsOn": ["^db:generate"]
     },
+    "test:integration": {
+      "dependsOn": ["^db:generate"],
+      "cache": false
+    },
     "dev": {
       "dependsOn": ["^db:generate"],
       "cache": false,

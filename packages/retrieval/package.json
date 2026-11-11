@@ -9,7 +9,8 @@
   "scripts": {
     "check-types": "tsc --noEmit",
     "embed:missing": "tsx --env-file=../../.env scripts/embed-missing.ts",
-    "test": "vitest run"
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
   },
   "dependencies": {
     "@lantern/db": "workspace:*",
