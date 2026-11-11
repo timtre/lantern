@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   check:
-    # Pinned: ubuntu-latest moved to 26.04, where apt mirrors failed for Playwright.
+    # Pinned: a known image. ubuntu-latest moved to 26.04.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
 
@@ -59,7 +59,9 @@ jobs:
       - run: pnpm turbo lint check-types test test:integration build
 
       # Browser tests against the production build from the step above.
-      - run: pnpm --filter web exec playwright install --with-deps chromium
+      # No --with-deps: the runner image already has the system libraries (it ships Chrome),
+      # and apt mirrors can be down.
+      - run: pnpm --filter web exec playwright install chromium
         timeout-minutes: 5
       - run: pnpm --filter web test:e2e
         env:
