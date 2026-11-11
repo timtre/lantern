@@ -56,3 +56,10 @@ jobs:
       - run: pnpm format:check
       - run: pnpm db:migrate
       - run: pnpm turbo lint check-types test test:integration build
+
+      # Browser tests against the production build from the step above.
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - run: pnpm --filter web test:e2e
+        env:
+          # Test-only value, so NextAuth can read sessions. Not a real secret.
+          NEXTAUTH_SECRET: ci-only-not-a-real-secret-0123456789abcdef

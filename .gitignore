@@ -39,3 +39,7 @@ next-env.d.ts
 
 # prisma generated client
 packages/db/generated/
+# playwright
+test-results/
+playwright-report/
+blob-report/
