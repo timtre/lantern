@@ -30,7 +30,8 @@ export const documentRouter = createTRPCRouter({
     .query(({ ctx, input }) =>
       ctx.prisma.document.findUnique({ where: { id: input.id } }),
     ),
-  toc: protectedProcedure
+  // The heading tree of one document (its sections), like the contents page of a book.
+  tableOfContents: protectedProcedure
     .input(z.object({ id: z.uuid() }))
     .query(({ input }) => getTableOfContents(input.id)),
   context: protectedProcedure
