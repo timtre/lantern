@@ -24,4 +24,6 @@ export const env = createEnv({
   experimental__runtimeEnv: {},
   // Treat `FOO=` as missing, not as an empty string.
   emptyStringAsUndefined: true,
+  // CI sets this for lint, types and tests. Never set it where the app really runs.
+  skipValidation: !!process.env.SKIP_ENV_VALIDATION,
 });

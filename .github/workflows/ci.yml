@@ -22,6 +22,8 @@ jobs:
     env:
       # Prisma needs it to load its config. Only the test database exists here.
       DATABASE_URL: postgresql://lantern:lantern@localhost:5432/lantern_test
+      # No real secrets in CI. Skip the check in apps/web/env.ts.
+      SKIP_ENV_VALIDATION: "1"
 
     services:
       postgres:
