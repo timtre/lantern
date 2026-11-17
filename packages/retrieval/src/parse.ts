@@ -1,5 +1,8 @@
-// Turns Markdown into sections (from # headings) and chunks (pieces of text).
+// Turns Markdown into sections (from headings) and chunks (pieces of text).
 // Pure: no database, no network. Easy to test.
+
+import { chunkText } from "./chunk";
+import { fenceTracker } from "./fence";
 
 export type ParsedSection = {
   ordinal: number; // position in the document: 0, 1, 2, …
@@ -22,8 +25,13 @@ export type ParsedDocument = {
   chunks: ParsedChunk[];
 };
 
-const HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
-const FENCE = /^\s*(```|~~~)/;
+// "# Title", "## Title ##". A closing "#" run needs a space before it,
+// so "# C#" keeps its title "C#".
+const HEADING = /^ {0,3}(#{1,6})\s+(.+?)(?:\s+#+)?\s*$/;
+// "===" (level 1) or "---" (level 2) under a one-line paragraph.
+const SETEXT_UNDERLINE = /^ {0,3}(=+|-+)\s*$/;
+// Lines that start a list, quote or table can't be a setext title.
+const NOT_A_TITLE = /^\s*([-*+>|]|\d+[.)])(\s|$)/;
 
 type OpenSection = { section: ParsedSection; children: number };
 
@@ -37,12 +45,13 @@ export function parseMarkdown(
   const stack: OpenSection[] = [];
   let topLevelCount = 0;
   let lines: string[] = [];
-  let inCodeBlock = false;
+  const isCode = fenceTracker();
+  let previousWasCode = false;
 
   // Turn the collected text lines into chunks of the current section.
   function flush() {
     const sectionOrdinal = stack.at(-1)?.section.ordinal ?? null;
-    for (const text of splitIntoChunks(lines.join("\n"), maxChars)) {
+    for (const text of chunkText(lines.join("\n"), maxChars)) {
       chunks.push({ ordinal: chunks.length, sectionOrdinal, text });
     }
     lines = [];
@@ -52,17 +61,8 @@ export function parseMarkdown(
     open.section.endChunk = chunks.length - 1;
   }
 
-  for (const line of markdown.split(/\r?\n/)) {
-    // A "# comment" inside a code block is not a heading.
-    if (FENCE.test(line)) inCodeBlock = !inCodeBlock;
-    const match = inCodeBlock ? null : HEADING.exec(line);
-    if (!match) {
-      lines.push(line);
-      continue;
-    }
-
+  function openSection(level: number, title: string) {
     flush();
-    const level = match[1]!.length;
     // A new heading closes every open section at the same or a deeper level.
     while ((stack.at(-1)?.section.level ?? 0) >= level) {
       close(stack.pop()!);
@@ -74,7 +74,7 @@ export function parseMarkdown(
       ordinal: sections.length,
       parentOrdinal: parent?.section.ordinal ?? null,
       level,
-      title: match[2]!,
+      title,
       path: parent ? `${parent.section.path}.${n}` : String(n),
       startChunk: chunks.length,
       endChunk: chunks.length - 1,
@@ -83,38 +83,43 @@ export function parseMarkdown(
     stack.push({ section, children: 0 });
   }
 
+  for (const line of markdown.split(/\r?\n/)) {
+    // A "# comment" inside a code block is not a heading.
+    const inCode = isCode(line);
+    const atx = inCode ? null : HEADING.exec(line);
+    const setext = inCode || previousWasCode ? null : setextLevel(line, lines);
+    previousWasCode = inCode;
+
+    if (atx) {
+      openSection(atx[1]!.length, atx[2]!);
+    } else if (setext) {
+      // The title line was already collected as text. Take it back.
+      const title = lines.pop()!.trim();
+      openSection(setext, title);
+    } else {
+      lines.push(line);
+    }
+  }
+
   flush();
   while (stack.length > 0) close(stack.pop()!);
   return { sections, chunks };
 }
 
-// Pack whole paragraphs into chunks of at most maxChars.
-function splitIntoChunks(text: string, maxChars: number): string[] {
-  const paragraphs = text
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter((paragraph) => paragraph.length > 0);
-
-  const chunks: string[] = [];
-  let current = "";
-  for (const paragraph of paragraphs) {
-    for (const piece of hardSplit(paragraph, maxChars)) {
-      if (current && current.length + 2 + piece.length > maxChars) {
-        chunks.push(current);
-        current = "";
-      }
-      current = current ? `${current}\n\n${piece}` : piece;
-    }
+// 1 or 2 if `line` underlines the last collected line, else null.
+// The title must be a one-line paragraph: an empty line (or nothing) before
+// it. So "---" after an empty line stays a divider, not a heading.
+function setextLevel(line: string, lines: string[]): number | null {
+  const underline = SETEXT_UNDERLINE.exec(line);
+  const title = lines.at(-1);
+  const before = lines.at(-2);
+  if (
+    !underline ||
+    !title?.trim() ||
+    NOT_A_TITLE.test(title) ||
+    (before !== undefined && before.trim() !== "")
+  ) {
+    return null;
   }
-  if (current) chunks.push(current);
-  return chunks;
-}
-
-// Last resort for one paragraph that is longer than maxChars.
-function hardSplit(text: string, maxChars: number): string[] {
-  const pieces: string[] = [];
-  for (let i = 0; i < text.length; i += maxChars) {
-    pieces.push(text.slice(i, i + maxChars));
-  }
-  return pieces;
+  return underline[1]!.startsWith("=") ? 1 : 2;
 }

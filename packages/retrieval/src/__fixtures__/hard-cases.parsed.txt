@@ -1,0 +1,56 @@
+SECTIONS
+1      # Getting Started  [chunks 1–3]
+1.1    ## Install  [chunks 2–2]
+1.2    ## Configure  [chunks 3–3]
+2      # Reference  [chunks 4–5]
+2.1    ### Deep heading without a level-2 parent  [chunks 4–5]
+3      # Setext Heading  [chunks 6–9]
+3.1    ## Second Setext  [chunks 7–7]
+3.2    ## Scripts in C#  [chunks 8–9]
+
+CHUNKS
+--- chunk 0 · section (none) · 30 chars ---
+Intro text before any heading.
+--- chunk 1 · section 1 · 47 chars ---
+Lantern answers questions about your documents.
+--- chunk 2 · section 1.1 · 87 chars ---
+Run the installer:
+
+```sh
+# this is a comment, not a heading
+pnpm install
+
+pnpm dev
+```
+--- chunk 3 · section 1.2 · 185 chars ---
+| Key       | Default                |
+| --------- | ---------------------- |
+| PORT      | 3000                   |
+| REDIS_URL | redis://localhost:6379 |
+
+~~~
+# also not a heading
+~~~
+--- chunk 4 · section 2.1 · 125 chars ---
+Lantern splits every document into sections and chunks. A chunk is a small piece of text that the search can find on its own.
+--- chunk 5 · section 2.1 · 115 chars ---
+If a paragraph is longer than the limit, the parser must cut it, and the cut should not break a word or a sentence.
+--- chunk 6 · section 3 · 30 chars ---
+Text under the setext heading.
+--- chunk 7 · section 3.1 · 118 chars ---
+Text under the second setext heading.
+
+---
+
+The divider above is not a heading, because an empty line comes before it.
+--- chunk 8 · section 3.2 · 101 chars ---
+This intro paragraph is long enough that the code block below will not fit in the same chunk with it.
+--- chunk 9 · section 3.2 · 99 chars ---
+````md
+Code with a fence inside:
+~~~
+# still code, not a heading
+~~~
+
+And an empty line above.
+````

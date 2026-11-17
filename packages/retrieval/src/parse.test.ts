@@ -69,6 +69,23 @@ describe("parseMarkdown", () => {
     expect(chunks[0]?.text).toContain("# install it");
   });
 
+  it("finds setext headings, but not a divider after an empty line", () => {
+    const markdown = "Big\n===\n\nSmall\n---\n\ntext\n\n---\n\nmore";
+
+    const { sections } = parseMarkdown(markdown);
+
+    expect(sections.map((s) => [s.level, s.title])).toEqual([
+      [1, "Big"],
+      [2, "Small"],
+    ]);
+  });
+
+  it("keeps a # at the end of a title when no space comes before it", () => {
+    const { sections } = parseMarkdown("# Scripts in C#\n\n## Install ##");
+
+    expect(sections.map((s) => s.title)).toEqual(["Scripts in C#", "Install"]);
+  });
+
   it("never makes a chunk longer than maxChars", () => {
     const longParagraph = "x".repeat(40);
 
