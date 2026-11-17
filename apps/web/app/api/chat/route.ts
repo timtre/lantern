@@ -14,6 +14,7 @@ import * as z from "zod";
 import { getServerAuthSession } from "@/server/auth";
 import { loadOrCreateConversation, saveMessage } from "@/server/chat/store";
 import { chatTools } from "@/server/chat/tools";
+import { propagateAttributes } from "@langfuse/tracing";
 
 const INSTRUCTIONS = `You answer questions about the user's document library.
 For greetings or small talk, reply briefly and don't call any tools.
@@ -60,14 +61,22 @@ export async function POST(req: Request) {
   await saveMessage(id, message);
   const messages = [...history, message];
 
-  const result = streamText({
-    model: openai("gpt-5.4-mini"),
-    instructions: INSTRUCTIONS,
-    messages: await convertToModelMessages(messages),
-    tools: chatTools,
-    // One step = one model call. Stop the tool loop after 8 so it can't run forever.
-    stopWhen: isStepCount(8),
-  });
+  const modelMessages = await convertToModelMessages(messages);
+
+  // Every span inside gets the user and the conversation. In Langfuse,
+  // a "session" groups the traces of one chat.
+  const result = propagateAttributes(
+    { traceName: "chat", userId: session.user.id, sessionId: id },
+    () =>
+      streamText({
+        model: openai("gpt-5.4-mini"),
+        instructions: INSTRUCTIONS,
+        messages: modelMessages,
+        tools: chatTools,
+        // One step = one model call. Stop the tool loop after 8 so it can't run forever.
+        stopWhen: isStepCount(8),
+      }),
+  );
 
   return createUIMessageStreamResponse({
     stream: toUIMessageStream({
