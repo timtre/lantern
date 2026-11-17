@@ -1,2 +1,3 @@
 pnpm-lock.yaml
 **/__fixtures__/**
+packages/retrieval/eval/corpus/

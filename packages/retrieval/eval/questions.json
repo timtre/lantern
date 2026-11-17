@@ -1,0 +1,122 @@
+[
+  {
+    "id": "node-version",
+    "question": "What is the oldest Node.js version I can use?",
+    "expectedQuote": "Minimum Node.js version",
+    "file": "01-installation.md"
+  },
+  {
+    "id": "linter-choice",
+    "question": "Which linters can I choose when I create a new app?",
+    "expectedQuote": "ESLint / Biome / None",
+    "file": "01-installation.md"
+  },
+  {
+    "id": "layout-rerender",
+    "question": "Does a layout render again when the user goes to another page?",
+    "expectedQuote": "layouts preserve state, remain interactive, and do not rerender",
+    "file": "03-layouts-and-pages.md"
+  },
+  {
+    "id": "prefetch-when",
+    "question": "When does Next.js load a linked page in the background?",
+    "expectedQuote": "when they enter the user's viewport",
+    "file": "04-linking-and-navigating.md"
+  },
+  {
+    "id": "fetch-cache-default",
+    "question": "Are fetch requests cached automatically?",
+    "expectedQuote": "requests are not cached by default and will block the page",
+    "file": "06-fetching-data.md"
+  },
+  {
+    "id": "loading-whole-page",
+    "question": "How can I show a loading state for a whole page while its data loads?",
+    "expectedQuote": "to stream the **entire page** while the data is being fetched",
+    "file": "06-fetching-data.md"
+  },
+  {
+    "id": "action-http-method",
+    "question": "Which HTTP method do Server Actions use?",
+    "expectedQuote": "actions use the `POST` method",
+    "file": "07-mutating-data.md"
+  },
+  {
+    "id": "forms-without-js",
+    "question": "Do forms with Server Actions still work when JavaScript is turned off?",
+    "expectedQuote": "even if JavaScript hasn't loaded yet or is disabled",
+    "file": "07-mutating-data.md"
+  },
+  {
+    "id": "use-cache-file",
+    "question": "What happens if I put the use cache directive at the top of a file?",
+    "expectedQuote": "all exported functions in the file will be cached",
+    "file": "08-caching.md"
+  },
+  {
+    "id": "short-lived-cache",
+    "question": "When does Next.js treat a cache as short-lived?",
+    "expectedQuote": "or `expire` under 5 minutes",
+    "file": "09-revalidating.md"
+  },
+  {
+    "id": "tag-vs-path",
+    "question": "Should I invalidate cached data by path or by tag?",
+    "expectedQuote": "Prefer tag-based revalidation",
+    "file": "09-revalidating.md"
+  },
+  {
+    "id": "expected-errors",
+    "question": "How should a Server Function report a validation error to the form?",
+    "expectedQuote": "model expected errors as return values",
+    "file": "10-error-handling.md"
+  },
+  {
+    "id": "event-handler-errors",
+    "question": "Will an error boundary catch an error thrown in an onClick handler?",
+    "expectedQuote": "Error boundaries don't catch errors inside event handlers",
+    "file": "10-error-handling.md"
+  },
+  {
+    "id": "css-name-collisions",
+    "question": "How can two components use the same CSS class name without conflicts?",
+    "expectedQuote": "CSS Modules locally scope CSS by generating unique class names",
+    "file": "11-css.md"
+  },
+  {
+    "id": "static-files",
+    "question": "Where should I put static files like images and fonts?",
+    "expectedQuote": "under a folder called",
+    "file": "12-images.md"
+  },
+  {
+    "id": "google-fonts-privacy",
+    "question": "Does the browser contact Google when I use a Google Font?",
+    "expectedQuote": "no requests are sent to Google by the browser",
+    "file": "13-fonts.md"
+  },
+  {
+    "id": "metadata-bots",
+    "question": "Which crawlers get metadata in the head instead of streamed?",
+    "expectedQuote": "`Twitterbot`, `Slackbot`, `Bingbot`",
+    "file": "14-metadata-and-og-images.md"
+  },
+  {
+    "id": "route-and-page",
+    "question": "Can a route.ts file and a page.tsx file live in the same folder?",
+    "expectedQuote": "file at the same route segment level as `page.js`",
+    "file": "15-route-handlers.md"
+  },
+  {
+    "id": "middleware-name",
+    "question": "What is the new name for middleware?",
+    "expectedQuote": "Middleware is now called Proxy",
+    "file": "16-proxy.md"
+  },
+  {
+    "id": "docker-dev",
+    "question": "Should I run my app in Docker during development on a Mac?",
+    "expectedQuote": "instead of Docker during development on Mac and Windows",
+    "file": "17-deploying.md"
+  }
+]

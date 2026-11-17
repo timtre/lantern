@@ -9,6 +9,9 @@
   "scripts": {
     "check-types": "tsc --noEmit",
     "embed:missing": "tsx --env-file=../../.env scripts/embed-missing.ts",
+    "eval:load": "DATABASE_URL=postgresql://lantern:lantern@localhost:5432/lantern_eval tsx eval/load-corpus.ts",
+    "eval:upload": "tsx --env-file=../../.env eval/upload-dataset.ts",
+    "eval:run": "DATABASE_URL=postgresql://lantern:lantern@localhost:5432/lantern_eval tsx --env-file=../../.env eval/run-experiment.ts",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration"
   },
@@ -18,7 +21,11 @@
     "ollama-ai-provider-v2": "4.1.0"
   },
   "devDependencies": {
+    "@langfuse/client": "6.1.1",
+    "@langfuse/otel": "6.1.1",
     "@lantern/typescript-config": "workspace:*",
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/sdk-trace-node": "2.12.1",
     "@types/node": "26.6.3",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
